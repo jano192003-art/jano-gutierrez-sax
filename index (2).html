@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jano Gutierrez – Saxofón alto</title>
+  <meta name="description" content="Portfolio de Jano Gutierrez, saxofonista alto de Laguna Paiva y estudiante de Ingeniería Industrial. Videos y fotos de presentaciones en vivo en Santa Fe.">
+  <meta name="author" content="Jano Gutierrez">
+
+  <!-- Vista previa al compartir en LinkedIn / WhatsApp. Si más adelante cambiás la dirección del sitio, actualizá og:image y og:url -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jano Gutierrez – Saxofón alto">
+  <meta property="og:description" content="Videos y fotos de presentaciones en vivo: actos institucionales, ciclos universitarios y conciertos en Santa Fe.">
+  <meta property="og:image" content="https://jano192003-art.github.io/jano-gutierrez-sax/img/principal.jpg">
+  <meta property="og:url" content="https://jano192003-art.github.io/jano-gutierrez-sax/">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎷%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --white: #ffffff;
+      --paper: #faf9f6;
+      --ink: #111111;
+      --text: #4a4a4a;
+      --gold: #b8860b;
+      --gold-deep: #9a6f08;
+      --line: #e9e6df;
+      --nav-h: 76px;
+      --max: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--nav-h) + 16px);
+    }
+
+    body {
+      font-family: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Lato', system-ui, sans-serif;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    :focus-visible {
+      outline: 2px solid var(--gold-deep);
+      outline-offset: 3px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Barra superior ---------- */
+    .topbar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--nav-h);
+      z-index: 50;
+      background: rgba(250, 249, 246, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .topbar .wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: 'Mrs Saint Delafield', 'Brush Script MT', cursive;
+      font-size: 2.6rem;
+      line-height: 1;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .menu {
+      display: flex;
+      gap: 32px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .menu a {
+      color: var(--text);
+      padding: 6px 0;
+      transition: color .2s;
+    }
+
+    .menu a:hover { color: var(--ink); }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* ---------- Portada ---------- */
+    .hero { padding: calc(var(--nav-h) + 64px) 0 96px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .portrait {
+      justify-self: center;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+    }
+
+    .hero h1 {
+      font-family: 'Mrs Saint Delafield', 'Brush Script MT', cursive;
+      font-weight: 400;
+      color: var(--gold);
+      font-size: clamp(4.6rem, 11vw, 8rem);
+      line-height: 0.85;
+      margin-bottom: 14px;
+    }
+
+    .hero .role {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 30px;
+    }
+
+    .hero p.lead {
+      max-width: 34rem;
+      font-size: 1.12rem;
+      margin-bottom: 36px;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 26px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      border: 2px solid var(--gold-deep);
+      transition: background .2s, color .2s;
+    }
+
+    .btn-solid { background: var(--gold-deep); color: var(--white); }
+    .btn-solid:hover { background: var(--ink); border-color: var(--ink); }
+    .btn-line { color: var(--gold-deep); }
+    .btn-line:hover { background: var(--gold-deep); color: var(--white); }
+
+    /* ---------- Secciones ---------- */
+    .section { padding: 88px 0; }
+
+    .section-title {
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      margin-bottom: 12px;
+    }
+
+    .section-intro { max-width: 38rem; margin-bottom: 20px; }
+
+    /* ---------- Presentaciones ---------- */
+    .event {
+      padding: 56px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .event-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 36px;
+    }
+
+    .event h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 12px; }
+
+    .event .when { color: var(--gold-deep); font-weight: 700; }
+    .event .where { font-size: 0.95rem; }
+    .event .about { max-width: 34rem; align-self: end; }
+
+    .videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 270px));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .video-frame {
+      aspect-ratio: 9 / 16;
+      background: #eeeeee;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .video figcaption { margin-top: 10px; font-size: 0.95rem; }
+    .video figcaption strong { display: block; color: var(--ink); font-weight: 700; }
+    .video figcaption span { font-size: 0.88rem; }
+
+    .gallery { columns: 3 220px; column-gap: 14px; }
+
+    .thumb {
+      display: block;
+      width: 100%;
+      margin-bottom: 14px;
+      break-inside: avoid;
+      padding: 0;
+      border: 0;
+      background: #eeeeee;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .thumb img { width: 100%; height: auto; transition: transform .35s ease; }
+    .thumb:hover img { transform: scale(1.03); }
+
+    .credit { margin-top: 4px; font-size: 0.85rem; }
+
+    /* ---------- Trayectoria ---------- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 64px;
+    }
+
+    .bio p { margin-top: 16px; font-size: 1.08rem; max-width: 34rem; }
+    .bio p:first-of-type { color: var(--ink); }
+
+    .timeline { list-style: none; border-left: 2px solid var(--line); padding-left: 28px; }
+
+    .timeline li { position: relative; padding-bottom: 28px; }
+    .timeline li:last-child { padding-bottom: 0; }
+
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -37px;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 2px solid var(--gold);
+    }
+
+    .timeline .date { color: var(--gold-deep); font-weight: 700; font-size: 0.92rem; }
+    .timeline .what { color: var(--ink); font-weight: 700; font-size: 1.12rem; line-height: 1.3; }
+    .timeline .detail { font-size: 0.95rem; }
+
+    /* ---------- Contacto ---------- */
+    .contact { background: var(--paper); border-top: 1px solid var(--line); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .contact p { max-width: 30rem; margin-top: 12px; }
+
+    .links { display: grid; gap: 4px; }
+
+    .link-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .link-row span:first-child {
+      color: var(--gold-deep);
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 3px solid var(--gold);
+      align-self: flex-start;
+      line-height: 1.4;
+    }
+
+    .link-row span:last-child { overflow-wrap: anywhere; text-align: right; color: var(--ink); }
+    .link-row:hover span:last-child { color: var(--gold-deep); }
+
+    footer { padding: 28px 0; font-size: 0.88rem; border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+    /* ---------- Ampliar foto ---------- */
+    dialog.viewer {
+      border: 0;
+      background: transparent;
+      max-width: 100vw;
+      max-height: 100vh;
+      margin: auto;
+      padding: 16px;
+    }
+
+    dialog.viewer::backdrop { background: rgba(17, 17, 17, 0.92); }
+
+    .viewer figure { display: grid; gap: 12px; justify-items: center; }
+    .viewer img { max-width: 92vw; max-height: 80vh; width: auto; height: auto; }
+    .viewer figcaption { color: var(--white); font-size: 0.95rem; text-align: center; max-width: 60ch; }
+
+    .viewer button {
+      justify-self: center;
+      background: var(--gold);
+      color: var(--ink);
+      border: 0;
+      font: inherit;
+      font-weight: 700;
+      padding: 9px 22px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* ---------- Móvil ---------- */
+    @media (max-width: 860px) {
+      .hero-grid, .event-head, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero { padding-bottom: 64px; }
+      .portrait { max-width: 300px; justify-self: start; }
+      .hero .role { letter-spacing: 0.35em; }
+      .section { padding: 64px 0; }
+      .event .about { align-self: start; }
+
+      .menu-btn { display: block; }
+      .menu {
+        display: none;
+        position: absolute;
+        top: var(--nav-h);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        padding: 8px 24px 16px;
+      }
+      .menu.open { display: flex; }
+      .menu a { padding: 12px 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .thumb img, .btn, .menu a { transition: none; }
+      .thumb:hover img { transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a href="#inicio" class="brand">Jano Gutierrez</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#presentaciones">Presentaciones</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= PORTADA ================= -->
+    <section class="hero" id="inicio">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Jano<br>Gutierrez</h1>
+          <p class="role">Saxofón alto</p>
+          <p class="lead">
+            Videos y fotos de mis presentaciones en vivo: actos institucionales,
+            ciclos universitarios y conciertos en Santa Fe.
+          </p>
+          <div class="actions">
+            <a class="btn btn-solid" href="#presentaciones">Ver presentaciones</a>
+            <a class="btn btn-line" href="#contacto">Contacto</a>
+          </div>
+        </div>
+
+        <div class="portrait">
+          <img src="img/principal.jpg" width="853" height="1280"
+               alt="Jano Gutierrez tocando el saxofón alto en el 52.º Acto de Colación de Grado de la UTN Santa Fe">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRESENTACIONES ================= -->
+    <section class="section" id="presentaciones">
+      <div class="wrap">
+        <h2 class="section-title">Presentaciones</h2>
+        <p class="section-intro">De la más reciente a la más antigua.</p>
+
+        <!-- ---- Colación 2026 ---- -->
+        <article class="event">
+          <div class="event-head">
+            <div>
+              <h3>52.º Acto de Colación de Grado</h3>
+              <p class="when">Viernes 13 de noviembre de 2026</p>
+              <p class="where">UTN Facultad Regional Santa Fe</p>
+            </div>
+            <p class="about">
+              Himno Nacional Argentino a capella en saxofón alto, en la entrega de diplomas
+              a la promoción 2025-2026.
+            </p>
+          </div>
+
+          <div class="videos">
+            <figure class="video">
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/eg0vRUoDg3U?rel=0" loading="lazy"
+                        title="Himno Nacional Argentino a capella en saxofón alto – Jano Gutierrez"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <figcaption>
+                <strong>Himno Nacional Argentino</strong>
+                <span>A capella, saxofón alto</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="gallery">
+            <button class="thumb" data-caption="Acto de Colación de Grado, UTN FRSF – 13 de noviembre de 2026">
+              <img src="img/himno-01.jpg" width="1280" height="853" loading="lazy"
+                   alt="Jano Gutierrez tocando el Himno frente a graduados y público en el acto de colación">
+            </button>
+            <button class="thumb" data-caption="Acto de Colación de Grado, UTN FRSF – 13 de noviembre de 2026">
+              <img src="img/himno-02.jpg" width="1280" height="853" loading="lazy"
+                   alt="Jano Gutierrez tocando el saxofón alto junto a la pantalla del 52.º Acto de Colación de Grado">
+            </button>
+            <button class="thumb" data-caption="Acto de Colación de Grado, UTN FRSF – 13 de noviembre de 2026">
+              <img src="img/himno-03.jpg" width="1280" height="853" loading="lazy"
+                   alt="Graduados de pie escuchando el Himno interpretado en saxofón">
+            </button>
+          </div>
+          <p class="credit">Fotos: UTN Santa Fe.</p>
+        </article>
+
+        <!-- ---- UTN Se Muestra 2026 ---- -->
+        <article class="event">
+          <div class="event-head">
+            <div>
+              <h3>Atardecer Melódico</h3>
+              <p class="when">Jueves 1 de octubre de 2026, 19:00</p>
+              <p class="where">Paseo de las Artes, UTN Facultad Regional Santa Fe, en el marco de La UTN Se Muestra</p>
+            </div>
+            <p class="about">
+              Ciclo en saxofón alto con grandes éxitos de Ricardo Montaner, Cristian Castro
+              y Luis Miguel.
+            </p>
+          </div>
+
+          <div class="videos">
+            <figure class="video">
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/3T20NX3uy5Q?rel=0" loading="lazy"
+                        title="No Podrás en saxofón alto – Jano Gutierrez"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <figcaption>
+                <strong>No Podrás</strong>
+                <span>Tema de Cristian Castro</span>
+              </figcaption>
+            </figure>
+
+            <figure class="video">
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/rX0kDW1rK9s?rel=0" loading="lazy"
+                        title="Calentando motores – saxofón alto, Jano Gutierrez"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <figcaption>
+                <strong>Calentando motores</strong>
+                <span>Antes de salir a tocar</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="gallery">
+            <button class="thumb" data-caption="Atardecer Melódico en La UTN Se Muestra, 1 de octubre de 2026">
+              <img src="img/utn-se-muestra-01.jpg" width="1200" height="1600" loading="lazy"
+                   alt="Jano Gutierrez tocando el saxofón alto en el hall de la UTN FRSF, junto al cartel de Cultura">
+            </button>
+            <button class="thumb" data-caption="Cañas marcadas «UTN se muestra 2026» junto al QR con repertorio, fotos y videos del ciclo">
+              <img src="img/utn-se-muestra-02-canas-qr.jpg" width="1200" height="1600" loading="lazy"
+                   alt="Mesa con cañas de saxofón marcadas UTN se muestra 2026 y un cartel con código QR">
+            </button>
+            <button class="thumb" data-caption="Afiche de Atardecer Melódico">
+              <img src="img/utn-se-muestra-flyer.jpg" width="1080" height="1920" loading="lazy"
+                   alt="Afiche de Atardecer Melódico por Jano Gutierrez, jueves 1 de octubre, Paseo de las Artes, UTN FRSF">
+            </button>
+          </div>
+        </article>
+
+        <!-- ---- Laguna Paiva 2024 ---- -->
+        <article class="event">
+          <div class="event-head">
+            <div>
+              <h3>Música bajo las estrellas</h3>
+              <p class="when">Domingo 15 de diciembre de 2024</p>
+              <p class="where">Vinoteca The King of Wines, Av. Candioti 2274, Laguna Paiva</p>
+            </div>
+            <p class="about">
+              Repertorio de George Gershwin con los arreglos de Carl Strommen
+              (<em>Gershwin by Special Arrangement</em>), tocado al aire libre.
+            </p>
+          </div>
+
+          <div class="videos">
+            <figure class="video">
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/OYu9JjjEMrg?rel=0" loading="lazy"
+                        title="Embraceable You (Gershwin) en saxofón alto – Jano Gutierrez"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <figcaption>
+                <strong>Embraceable You</strong>
+                <span>George e Ira Gershwin</span>
+              </figcaption>
+            </figure>
+
+            <figure class="video">
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/u09YI4G17E0?rel=0" loading="lazy"
+                        title="I’ve Got a Crush on You (Gershwin) en saxofón alto – Jano Gutierrez"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <figcaption>
+                <strong>I’ve Got a Crush on You</strong>
+                <span>George e Ira Gershwin</span>
+              </figcaption>
+            </figure>
+
+            <figure class="video">
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/bew2eSStzNQ?rel=0" loading="lazy"
+                        title="How Long Has This Been Going On (Gershwin) en saxofón alto – Jano Gutierrez"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <figcaption>
+                <strong>How Long Has This Been Going On</strong>
+                <span>George e Ira Gershwin</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="gallery">
+            <button class="thumb" data-caption="Afiche de Música bajo las estrellas, Laguna Paiva, 15 de diciembre de 2024">
+              <img src="img/laguna-paiva-flyer.jpg" width="1080" height="1080" loading="lazy"
+                   alt="Afiche de Música bajo las estrellas con el repertorio de Gershwin, en Laguna Paiva">
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= TRAYECTORIA ================= -->
+    <section class="section" id="trayectoria">
+      <div class="wrap about-grid">
+        <div class="bio">
+          <h2 class="section-title">Trayectoria</h2>
+          <p>
+            Soy saxofonista alto, nacido en Laguna Paiva, y estudiante de Ingeniería Industrial
+            en la UTN Facultad Regional Santa Fe.
+          </p>
+          <p>
+            Me formé entre 2014 y 2023 en el Liceo Municipal Antonio Fuentes del Arco, de Santa Fe.
+            Hoy toco en actos institucionales, ciclos y presentaciones en vivo, con un repertorio
+            que va del jazz de Gershwin a la balada latina.
+          </p>
+        </div>
+
+        <ol class="timeline" aria-label="Línea de tiempo">
+          <li>
+            <div class="date">Noviembre 2026</div>
+            <div class="what">52.º Acto de Colación de Grado</div>
+            <div class="detail">Himno Nacional Argentino a capella. UTN FRSF.</div>
+          </li>
+          <li>
+            <div class="date">Octubre 2026</div>
+            <div class="what">Atardecer Melódico</div>
+            <div class="detail">La UTN Se Muestra, Paseo de las Artes.</div>
+          </li>
+          <li>
+            <div class="date">2025</div>
+            <div class="what">4.º Encuentro Regional de Saxofones y FESAX</div>
+            <div class="detail">Participación en ambos encuentros.</div>
+          </li>
+          <li>
+            <div class="date">Diciembre 2024</div>
+            <div class="what">Música bajo las estrellas</div>
+            <div class="detail">Repertorio Gershwin en Laguna Paiva.</div>
+          </li>
+          <li>
+            <div class="date">2023</div>
+            <div class="what">La UTN Se Muestra</div>
+            <div class="detail">Presentación en la UTN FRSF.</div>
+          </li>
+          <li>
+            <div class="date">2014 – 2023</div>
+            <div class="what">Liceo Municipal Antonio Fuentes del Arco</div>
+            <div class="detail">Formación en saxofón, Santa Fe.</div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTO ================= -->
+    <section class="section contact" id="contacto">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 class="section-title">Contacto</h2>
+          <p>
+            Para presentaciones, colaboraciones o grabaciones, escribime por mail
+            o por cualquiera de estas redes.
+          </p>
+        </div>
+
+        <div class="links">
+          <a class="link-row" href="mailto:jano192003@gmail.com?subject=Contacto%20desde%20tu%20portfolio">
+            <span>Mail</span><span>jano192003@gmail.com</span>
+          </a>
+          <a class="link-row" href="https://www.linkedin.com/in/jano-gutierrez" target="_blank" rel="noopener">
+            <span>LinkedIn</span><span>in/jano-gutierrez</span>
+          </a>
+          <a class="link-row" href="https://www.instagram.com/janogutierrez" target="_blank" rel="noopener">
+            <span>Instagram</span><span>@janogutierrez</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year">2026</span> Jano Gutierrez</span>
+      <span>Santa Fe, Argentina</span>
+    </div>
+  </footer>
+
+  <!-- Visor de fotos -->
+  <dialog class="viewer" id="viewer" aria-label="Foto ampliada">
+    <figure>
+      <img id="viewerImg" alt="">
+      <figcaption id="viewerCap"></figcaption>
+      <button type="button" id="viewerClose">Cerrar</button>
+    </figure>
+  </dialog>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menú en celular
+    const menuBtn = document.getElementById('menuBtn');
+    const menu = document.getElementById('menu');
+    menuBtn.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open);
+    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Ampliar fotos
+    const viewer = document.getElementById('viewer');
+    const viewerImg = document.getElementById('viewerImg');
+    const viewerCap = document.getElementById('viewerCap');
+
+    document.querySelectorAll('.thumb').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const img = btn.querySelector('img');
+        viewerImg.src = img.src;
+        viewerImg.alt = img.alt;
+        viewerCap.textContent = btn.dataset.caption || img.alt;
+        viewer.showModal();
+      });
+    });
+
+    document.getElementById('viewerClose').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  </script>
+</body>
+</html>
