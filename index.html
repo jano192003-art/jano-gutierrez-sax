@@ -7,13 +7,12 @@
   <meta name="description" content="Portfolio de Jano Gutierrez, saxofonista alto de Laguna Paiva y estudiante de Ingeniería Industrial. Videos y fotos de presentaciones en vivo en Santa Fe.">
   <meta name="author" content="Jano Gutierrez">
 
-  <!-- Vista previa al compartir en LinkedIn / WhatsApp.
-       Cuando publiques la página, reemplazá TU-SITIO por tu dirección real (por ejemplo jano-gutierrez-sax.vercel.app) -->
+  <!-- Vista previa al compartir en LinkedIn / WhatsApp. Si más adelante cambiás la dirección del sitio, actualizá og:image y og:url -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Jano Gutierrez – Saxofón alto">
-  <meta property="og:description" content="Videos y fotos de presentaciones en vivo: actos institucionales, ciclos universitarios y conciertos en Santa Fe.">
-  <meta property="og:image" content="https://TU-SITIO/img/principal.jpg">
-  <meta property="og:url" content="https://TU-SITIO/">
+  <meta property="og:description" content="Videos y fotos de presentaciones en vivo: actos institucionales, ciclos universitarios y conciertos en Santa Fe, Argentina.">
+  <meta property="og:image" content="https://jano192003-art.github.io/jano-gutierrez-sax/img/principal.jpg">
+  <meta property="og:url" content="https://jano192003-art.github.io/jano-gutierrez-sax/">
   <meta property="og:locale" content="es_AR">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -251,10 +250,23 @@
 
     .gallery { columns: 3 220px; column-gap: 14px; }
 
+    .shot { break-inside: avoid; margin-bottom: 22px; }
+    .shot figcaption { margin-top: 8px; font-size: 0.9rem; line-height: 1.5; }
+
+    .textlink {
+      display: inline-block;
+      color: var(--gold-deep);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      border-bottom: 3px solid var(--gold);
+      line-height: 1.4;
+    }
+
     .thumb {
       display: block;
       width: 100%;
-      margin-bottom: 14px;
+      margin-bottom: 0;
       break-inside: avoid;
       padding: 0;
       border: 0;
@@ -298,6 +310,57 @@
     .timeline .date { color: var(--gold-deep); font-weight: 700; font-size: 0.92rem; }
     .timeline .what { color: var(--ink); font-weight: 700; font-size: 1.12rem; line-height: 1.3; }
     .timeline .detail { font-size: 0.95rem; }
+
+
+    /* ---------- Formación: carrusel ---------- */
+    .formation { border-top: 1px solid var(--line); }
+
+    .formation-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .arrows { display: flex; gap: 10px; flex-shrink: 0; }
+
+    .arrow {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--gold-deep);
+      background: var(--white);
+      color: var(--gold-deep);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background .2s, color .2s, opacity .2s;
+    }
+
+    .arrow:hover:not(:disabled) { background: var(--gold-deep); color: var(--white); }
+    .arrow:disabled { opacity: 0.3; cursor: default; }
+
+    .cert-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) var(--line);
+    }
+
+    .cert {
+      flex: 0 0 min(360px, 82vw);
+      scroll-snap-align: start;
+    }
+
+    .cert .thumb { border: 1px solid var(--line); }
+    .cert figcaption { margin-top: 10px; font-size: 0.9rem; line-height: 1.5; }
+    .cert figcaption strong { display: block; color: var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.3; margin-bottom: 2px; }
+    .cert figcaption span { display: block; }
 
     /* ---------- Contacto ---------- */
     .contact { background: var(--paper); border-top: 1px solid var(--line); }
@@ -372,6 +435,7 @@
       .hero .role { letter-spacing: 0.35em; }
       .section { padding: 64px 0; }
       .event .about { align-self: start; }
+      .formation-head { align-items: flex-start; flex-direction: column; gap: 16px; }
 
       .menu-btn { display: block; }
       .menu {
@@ -392,6 +456,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
+      .cert-track { scroll-behavior: auto; }
       .thumb img, .btn, .menu a { transition: none; }
       .thumb:hover img { transform: none; }
     }
@@ -407,6 +472,7 @@
       <nav class="menu" id="menu" aria-label="Principal">
         <a href="#presentaciones">Presentaciones</a>
         <a href="#trayectoria">Trayectoria</a>
+        <a href="#formacion">Formación</a>
         <a href="#contacto">Contacto</a>
       </nav>
     </div>
@@ -421,7 +487,7 @@
           <p class="role">Saxofón alto</p>
           <p class="lead">
             Videos y fotos de mis presentaciones en vivo: actos institucionales,
-            ciclos universitarios y conciertos en Santa Fe.
+            ciclos universitarios y conciertos en Santa Fe, Argentina.
           </p>
           <div class="actions">
             <a class="btn btn-solid" href="#presentaciones">Ver presentaciones</a>
@@ -441,6 +507,7 @@
       <div class="wrap">
         <h2 class="section-title">Presentaciones</h2>
         <p class="section-intro">De la más reciente a la más antigua.</p>
+        <a class="textlink" href="https://www.youtube.com/@janogutierrez7084" target="_blank" rel="noopener">Ver todos los videos en YouTube</a>
 
         <!-- ---- Colación 2026 ---- -->
         <article class="event">
@@ -472,18 +539,27 @@
           </div>
 
           <div class="gallery">
-            <button class="thumb" data-caption="Acto de Colación de Grado, UTN FRSF – 13 de noviembre de 2026">
+            <figure class="shot">
+              <button class="thumb" data-caption="Interpretando el Himno Nacional Argentino con el público de pie, en el 52.º Acto de Colación de Grado.">
               <img src="img/himno-01.jpg" width="1280" height="853" loading="lazy"
                    alt="Jano Gutierrez tocando el Himno frente a graduados y público en el acto de colación">
             </button>
-            <button class="thumb" data-caption="Acto de Colación de Grado, UTN FRSF – 13 de noviembre de 2026">
+              <figcaption>Interpretando el Himno Nacional Argentino con el público de pie, en el 52.º Acto de Colación de Grado.</figcaption>
+            </figure>
+            <figure class="shot">
+              <button class="thumb" data-caption="Junto a la pantalla del acto y las banderas, durante el Himno Nacional.">
               <img src="img/himno-02.jpg" width="1280" height="853" loading="lazy"
                    alt="Jano Gutierrez tocando el saxofón alto junto a la pantalla del 52.º Acto de Colación de Grado">
             </button>
-            <button class="thumb" data-caption="Acto de Colación de Grado, UTN FRSF – 13 de noviembre de 2026">
+              <figcaption>Junto a la pantalla del acto y las banderas, durante el Himno Nacional.</figcaption>
+            </figure>
+            <figure class="shot">
+              <button class="thumb" data-caption="De frente al público, que escuchó el Himno de pie.">
               <img src="img/himno-03.jpg" width="1280" height="853" loading="lazy"
                    alt="Graduados de pie escuchando el Himno interpretado en saxofón">
             </button>
+              <figcaption>De frente al público, que escuchó el Himno de pie.</figcaption>
+            </figure>
           </div>
           <p class="credit">Fotos: UTN Santa Fe.</p>
         </article>
@@ -531,18 +607,27 @@
           </div>
 
           <div class="gallery">
-            <button class="thumb" data-caption="Atardecer Melódico en La UTN Se Muestra, 1 de octubre de 2026">
+            <figure class="shot">
+              <button class="thumb" data-caption="Atardecer Melódico: tocando en el hall de la UTN FRSF, junto al cartel de Cultura.">
               <img src="img/utn-se-muestra-01.jpg" width="1200" height="1600" loading="lazy"
                    alt="Jano Gutierrez tocando el saxofón alto en el hall de la UTN FRSF, junto al cartel de Cultura">
             </button>
-            <button class="thumb" data-caption="Cañas marcadas «UTN se muestra 2026» junto al QR con repertorio, fotos y videos del ciclo">
+              <figcaption>Atardecer Melódico: tocando en el hall de la UTN FRSF, junto al cartel de Cultura.</figcaption>
+            </figure>
+            <figure class="shot">
+              <button class="thumb" data-caption="Cañas marcadas «UTN se muestra 2026» junto al QR con el repertorio, fotos y videos del ciclo.">
               <img src="img/utn-se-muestra-02-canas-qr.jpg" width="1200" height="1600" loading="lazy"
                    alt="Mesa con cañas de saxofón marcadas UTN se muestra 2026 y un cartel con código QR">
             </button>
-            <button class="thumb" data-caption="Afiche de Atardecer Melódico">
+              <figcaption>Cañas marcadas «UTN se muestra 2026» junto al QR con el repertorio, fotos y videos del ciclo.</figcaption>
+            </figure>
+            <figure class="shot">
+              <button class="thumb" data-caption="Afiche del ciclo, con el repertorio de Ricardo Montaner, Cristian Castro y Luis Miguel.">
               <img src="img/utn-se-muestra-flyer.jpg" width="1080" height="1920" loading="lazy"
                    alt="Afiche de Atardecer Melódico por Jano Gutierrez, jueves 1 de octubre, Paseo de las Artes, UTN FRSF">
             </button>
+              <figcaption>Afiche del ciclo, con el repertorio de Ricardo Montaner, Cristian Castro y Luis Miguel.</figcaption>
+            </figure>
           </div>
         </article>
 
@@ -602,10 +687,13 @@
           </div>
 
           <div class="gallery">
-            <button class="thumb" data-caption="Afiche de Música bajo las estrellas, Laguna Paiva, 15 de diciembre de 2024">
+            <figure class="shot">
+              <button class="thumb" data-caption="Afiche de la noche en Laguna Paiva, con el repertorio de Gershwin.">
               <img src="img/laguna-paiva-flyer.jpg" width="1080" height="1080" loading="lazy"
                    alt="Afiche de Música bajo las estrellas con el repertorio de Gershwin, en Laguna Paiva">
             </button>
+              <figcaption>Afiche de la noche en Laguna Paiva, con el repertorio de Gershwin.</figcaption>
+            </figure>
           </div>
         </article>
       </div>
@@ -622,8 +710,7 @@
           </p>
           <p>
             Me formé entre 2014 y 2023 en el Liceo Municipal Antonio Fuentes del Arco, de Santa Fe.
-            Hoy toco en actos institucionales, ciclos y presentaciones en vivo, con un repertorio
-            que va del jazz de Gershwin a la balada latina.
+            Hoy toco en actos institucionales, ciclos y presentaciones en vivo.
           </p>
         </div>
 
@@ -631,34 +718,162 @@
           <li>
             <div class="date">Noviembre 2026</div>
             <div class="what">52.º Acto de Colación de Grado</div>
-            <div class="detail">Himno Nacional Argentino a capella. UTN FRSF.</div>
+            <div class="detail">Himno Nacional Argentino a capella. UTN FRSF, Santa Fe, Argentina.</div>
           </li>
           <li>
             <div class="date">Octubre 2026</div>
             <div class="what">Atardecer Melódico</div>
-            <div class="detail">La UTN Se Muestra, Paseo de las Artes.</div>
+            <div class="detail">La UTN Se Muestra, Paseo de las Artes, UTN FRSF, Santa Fe, Argentina.</div>
           </li>
           <li>
-            <div class="date">2025</div>
-            <div class="what">4.º Encuentro Regional de Saxofones y FESAX</div>
-            <div class="detail">Participación en ambos encuentros.</div>
+            <div class="date">Julio 2025</div>
+            <div class="what">4.º Encuentro Regional de Saxofones</div>
+            <div class="detail">Argentina.</div>
           </li>
           <li>
             <div class="date">Diciembre 2024</div>
             <div class="what">Música bajo las estrellas</div>
-            <div class="detail">Repertorio Gershwin en Laguna Paiva.</div>
+            <div class="detail">Repertorio Gershwin. Laguna Paiva, Santa Fe, Argentina.</div>
           </li>
           <li>
-            <div class="date">2023</div>
+            <div class="date">Octubre 2023</div>
             <div class="what">La UTN Se Muestra</div>
-            <div class="detail">Presentación en la UTN FRSF.</div>
+            <div class="detail">UTN FRSF, Santa Fe, Argentina.</div>
+          </li>
+          <li>
+            <div class="date">Octubre 2022</div>
+            <div class="what">FESAX – Festival Internacional de Saxofón</div>
+            <div class="detail">Santa Fe, Argentina.</div>
+          </li>
+          <li>
+            <div class="date">Agosto 2022</div>
+            <div class="what">Saxofónico</div>
+            <div class="detail">Santo Tomé, Santa Fe, Argentina.</div>
+          </li>
+          <li>
+            <div class="date">Julio 2022</div>
+            <div class="what">1.er Encuentro Regional de Saxofones</div>
+            <div class="detail">Argentina.</div>
+          </li>
+          <li>
+            <div class="date">Octubre y noviembre 2020</div>
+            <div class="what">Olimpiada Artística de Primavera de Iguazú</div>
+            <div class="detail">Iguazú, Argentina. Modalidad sinfónica, en formato virtual.</div>
+          </li>
+          <li>
+            <div class="date">Octubre 2020</div>
+            <div class="what">Festival D’Addario Woodwinds &amp; Orchestral</div>
+            <div class="detail">Participación desde Argentina, en formato virtual.</div>
           </li>
           <li>
             <div class="date">2014 – 2023</div>
             <div class="what">Liceo Municipal Antonio Fuentes del Arco</div>
-            <div class="detail">Formación en saxofón, Santa Fe.</div>
+            <div class="detail">Formación en saxofón, Santa Fe, Argentina.</div>
           </li>
         </ol>
+      </div>
+    </section>
+
+
+    <!-- ================= FORMACIÓN ================= -->
+    <section class="section formation" id="formacion">
+      <div class="wrap">
+        <div class="formation-head">
+          <div>
+            <h2 class="section-title">Formación</h2>
+            <p class="section-intro">
+              Cursos, masterclasses y talleres de perfeccionamiento en saxofón y música.
+              Tocá un certificado para verlo completo.
+            </p>
+          </div>
+          <div class="arrows">
+            <button type="button" class="arrow" id="certPrev" aria-label="Certificados anteriores">&#8592;</button>
+            <button type="button" class="arrow" id="certNext" aria-label="Certificados siguientes">&#8594;</button>
+          </div>
+        </div>
+
+        <div class="cert-track" id="certTrack" tabindex="0" role="region" aria-label="Certificados de formación">
+            <figure class="cert">
+              <button class="thumb" data-caption="Seminario «El saxofón de concierto». Con Carl-Emmanuel Fisbach (Francia), en FeSax 2022. 11 y 12 de octubre de 2022.">
+                <img src="img/certificados/cert-fesax-2022-fisbach.jpg" width="1600" height="1130" loading="lazy" alt="Certificado del seminario El saxofón de concierto, dictado por Carl-Emmanuel Fisbach en FeSax 2022, a nombre de Jano Gutierrez">
+              </button>
+              <figcaption>
+                <strong>Seminario «El saxofón de concierto»</strong>
+                <span>Con Carl-Emmanuel Fisbach (Francia), en FeSax 2022</span>
+                <span>11 y 12 de octubre de 2022</span>
+              </figcaption>
+            </figure>
+            <figure class="cert">
+              <button class="thumb" data-caption="Cinco talleres en FeSax 2022. UNL, Instituto Superior de Música. 1 al 4 de septiembre de 2022, 24 horas.">
+                <img src="img/certificados/cert-fesax-2022-unl-talleres.jpg" width="1600" height="1130" loading="lazy" alt="Certificado de cinco talleres en FeSax 2022 del Instituto Superior de Música de la Universidad Nacional del Litoral, a nombre de Jano Gutierrez">
+              </button>
+              <figcaption>
+                <strong>Cinco talleres en FeSax 2022</strong>
+                <span>UNL, Instituto Superior de Música</span>
+                <span>1 al 4 de septiembre de 2022, 24 horas</span>
+              </figcaption>
+            </figure>
+            <figure class="cert">
+              <button class="thumb" data-caption="Masterclass «Elementos de Improvisación». 1.º Festival Virtual D’Addario para Latinoamérica. Octubre de 2020.">
+                <img src="img/certificados/cert-daddario-2020-improvisacion.jpg" width="1600" height="1130" loading="lazy" alt="Certificado de la masterclass Elementos de Improvisación del Festival D’Addario Woodwinds &amp; Orchestral, a nombre de Jano Gutierrez">
+              </button>
+              <figcaption>
+                <strong>Masterclass «Elementos de Improvisación»</strong>
+                <span>1.º Festival Virtual D’Addario para Latinoamérica</span>
+                <span>Octubre de 2020</span>
+              </figcaption>
+            </figure>
+            <figure class="cert">
+              <button class="thumb" data-caption="Clase «Música argentina para saxofón». 1.º Festival Virtual D’Addario para Latinoamérica. Octubre de 2020.">
+                <img src="img/certificados/cert-daddario-2020-musica-argentina.jpg" width="1600" height="1130" loading="lazy" alt="Certificado de la clase Música argentina para saxofón del Festival D’Addario Woodwinds &amp; Orchestral, a nombre de Jano Gutierrez">
+              </button>
+              <figcaption>
+                <strong>Clase «Música argentina para saxofón»</strong>
+                <span>1.º Festival Virtual D’Addario para Latinoamérica</span>
+                <span>Octubre de 2020</span>
+              </figcaption>
+            </figure>
+            <figure class="cert">
+              <button class="thumb" data-caption="Introducción al Lenguaje Musical, nivel intermedio. Instituto Superior de Arte del Teatro Colón, con Manuel de Olaso. 22 de septiembre al 13 de octubre de 2020.">
+                <img src="img/certificados/cert-teatro-colon-2020.jpg" width="1600" height="1130" loading="lazy" alt="Certificado del curso de Introducción al Lenguaje Musical del Instituto Superior de Arte del Teatro Colón, a nombre de Jano Gutierrez">
+              </button>
+              <figcaption>
+                <strong>Introducción al Lenguaje Musical, nivel intermedio</strong>
+                <span>Instituto Superior de Arte del Teatro Colón, con Manuel de Olaso</span>
+                <span>22 de septiembre al 13 de octubre de 2020</span>
+              </figcaption>
+            </figure>
+            <figure class="cert">
+              <button class="thumb" data-caption="Masterclass de saxofón con Carl-Emmanuel Fisbach. UNL, Instituto Superior de Música, Cuartas Jornadas de Estudios en Interpretación Musical. 23 al 25 de octubre de 2017, 12 horas.">
+                <img src="img/certificados/cert-unl-2017-fisbach.jpg" width="1600" height="1130" loading="lazy" alt="Certificado de la masterclass de saxofón con Carl-Emmanuel Fisbach en la Universidad Nacional del Litoral, a nombre de Jano Gutierrez">
+              </button>
+              <figcaption>
+                <strong>Masterclass de saxofón con Carl-Emmanuel Fisbach</strong>
+                <span>UNL, Instituto Superior de Música, Cuartas Jornadas de Estudios en Interpretación Musical</span>
+                <span>23 al 25 de octubre de 2017, 12 horas</span>
+              </figcaption>
+            </figure>
+            <figure class="cert">
+              <button class="thumb" data-caption="Curso de perfeccionamiento de saxofón. Liceo Municipal Antonio Fuentes del Arco, con Andrés Castellani. 12 al 14 de septiembre de 2016, 13 horas cátedra.">
+                <img src="img/certificados/cert-liceo-2016-castellani.jpg" width="1600" height="1130" loading="lazy" alt="Certificado del curso de perfeccionamiento de saxofón con Andrés Castellani, del Liceo Municipal de Santa Fe, a nombre de Jano Gutierrez">
+              </button>
+              <figcaption>
+                <strong>Curso de perfeccionamiento de saxofón</strong>
+                <span>Liceo Municipal Antonio Fuentes del Arco, con Andrés Castellani</span>
+                <span>12 al 14 de septiembre de 2016, 13 horas cátedra</span>
+              </figcaption>
+            </figure>
+            <figure class="cert">
+              <button class="thumb" data-caption="Curso de perfeccionamiento en saxofón. Liceo Municipal Antonio Fuentes del Arco, con Massimiliano Girardi (Italia). 5 y 6 de agosto de 2015, 20 horas cátedra.">
+                <img src="img/certificados/cert-liceo-2015-girardi.jpg" width="1600" height="1130" loading="lazy" alt="Certificado del curso de perfeccionamiento en saxofón con Massimiliano Girardi, del Liceo Municipal de Santa Fe, a nombre de Jano Gutierrez">
+              </button>
+              <figcaption>
+                <strong>Curso de perfeccionamiento en saxofón</strong>
+                <span>Liceo Municipal Antonio Fuentes del Arco, con Massimiliano Girardi (Italia)</span>
+                <span>5 y 6 de agosto de 2015, 20 horas cátedra</span>
+              </figcaption>
+            </figure>
+        </div>
       </div>
     </section>
 
@@ -668,8 +883,7 @@
         <div>
           <h2 class="section-title">Contacto</h2>
           <p>
-            Para presentaciones, colaboraciones o grabaciones, escribime por mail
-            o por cualquiera de estas redes.
+            Para presentaciones, colaboraciones o grabaciones en Santa Fe o alrededores, escribime por mail o por cualquiera de estas redes.
           </p>
         </div>
 
@@ -679,6 +893,9 @@
           </a>
           <a class="link-row" href="https://www.linkedin.com/in/jano-gutierrez" target="_blank" rel="noopener">
             <span>LinkedIn</span><span>in/jano-gutierrez</span>
+          </a>
+          <a class="link-row" href="https://www.youtube.com/@janogutierrez7084" target="_blank" rel="noopener">
+            <span>YouTube</span><span>@janogutierrez7084</span>
           </a>
           <a class="link-row" href="https://www.instagram.com/janogutierrez" target="_blank" rel="noopener">
             <span>Instagram</span><span>@janogutierrez</span>
@@ -733,6 +950,26 @@
         viewer.showModal();
       });
     });
+
+
+    // Carrusel de certificados
+    const certTrack = document.getElementById('certTrack');
+    const certPrev = document.getElementById('certPrev');
+    const certNext = document.getElementById('certNext');
+
+    function certStep() {
+      const card = certTrack.querySelector('.cert');
+      return card.offsetWidth + 20;
+    }
+    function certUpdate() {
+      certPrev.disabled = certTrack.scrollLeft <= 2;
+      certNext.disabled = certTrack.scrollLeft + certTrack.clientWidth >= certTrack.scrollWidth - 2;
+    }
+    certPrev.addEventListener('click', () => certTrack.scrollBy({ left: -certStep() }));
+    certNext.addEventListener('click', () => certTrack.scrollBy({ left: certStep() }));
+    certTrack.addEventListener('scroll', certUpdate, { passive: true });
+    window.addEventListener('resize', certUpdate);
+    certUpdate();
 
     document.getElementById('viewerClose').addEventListener('click', () => viewer.close());
     viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
