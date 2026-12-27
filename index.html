@@ -209,6 +209,32 @@
 
     .section-intro { max-width: 38rem; margin-bottom: 20px; }
 
+
+    /* ---------- Actos institucionales ---------- */
+    #presentaciones { border-top: 1px solid var(--line); }
+
+    .actos-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 40px;
+      align-items: start;
+      margin-bottom: 40px;
+    }
+
+    .video-vertical { max-width: 270px; }
+    .wide-list { display: grid; gap: 28px; }
+
+    .video-wide {
+      display: grid;
+      grid-template-columns: minmax(0, 480px) 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .video-wide figcaption { margin-top: 0; }
+    .video-frame.landscape { aspect-ratio: 16 / 9; }
+    .video figcaption span { display: block; }
+
     /* ---------- Presentaciones ---------- */
     .event {
       padding: 56px 0;
@@ -435,6 +461,8 @@
       .hero .role { letter-spacing: 0.35em; }
       .section { padding: 64px 0; }
       .event .about { align-self: start; }
+      .actos-grid { grid-template-columns: 1fr; gap: 32px; }
+      .video-wide { grid-template-columns: 1fr; gap: 10px; }
       .formation-head { align-items: flex-start; flex-direction: column; gap: 16px; }
 
       .menu-btn { display: block; }
@@ -470,6 +498,7 @@
       <a href="#inicio" class="brand">Jano Gutierrez</a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menú</button>
       <nav class="menu" id="menu" aria-label="Principal">
+        <a href="#actos">Actos</a>
         <a href="#presentaciones">Presentaciones</a>
         <a href="#trayectoria">Trayectoria</a>
         <a href="#formacion">Formación</a>
@@ -503,41 +532,66 @@
     </section>
 
     <!-- ================= PRESENTACIONES ================= -->
-    <section class="section" id="presentaciones">
+
+    <!-- ================= ACTOS INSTITUCIONALES Y CONMEMORATIVOS ================= -->
+    <section class="section" id="actos">
       <div class="wrap">
-        <h2 class="section-title">Presentaciones</h2>
-        <p class="section-intro">De la más reciente a la más antigua.</p>
-        <a class="textlink" href="https://www.youtube.com/@Jano.Gutierrez.Saxof%C3%B3n" target="_blank" rel="noopener">Ver todos los videos en YouTube</a>
+        <h2 class="section-title">Actos institucionales y conmemorativos</h2>
+        <p class="section-intro">
+          Participaciones en actos de la UTN, de una escuela técnica y de la comunidad de Laguna Paiva.
+        </p>
 
-        <!-- ---- Colación 2026 ---- -->
-        <article class="event">
-          <div class="event-head">
-            <div>
-              <h3>52.º Acto de Colación de Grado</h3>
-              <p class="when">Viernes 13 de noviembre de 2026</p>
-              <p class="where">UTN Facultad Regional Santa Fe</p>
+        <div class="actos-grid">
+          <figure class="video video-vertical">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/eg0vRUoDg3U?rel=0" loading="lazy"
+                      title="Himno Nacional Argentino a capella en saxofón alto – Jano Gutierrez"
+                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
-            <p class="about">
-              Himno Nacional Argentino a capella en saxofón alto.
-            </p>
-          </div>
+            <figcaption>
+              <strong>Himno Nacional Argentino, a capella</strong>
+              <span>52.º Acto de Colación de Grado</span>
+              <span>UTN Facultad Regional Santa Fe</span>
+              <span>Viernes 13 de noviembre de 2026</span>
+            </figcaption>
+          </figure>
 
-          <div class="videos">
-            <figure class="video">
-              <div class="video-frame">
-                <iframe src="https://www.youtube.com/embed/eg0vRUoDg3U?rel=0" loading="lazy"
-                        title="Himno Nacional Argentino a capella en saxofón alto – Jano Gutierrez"
+          <div class="wide-list">
+            <figure class="video video-wide">
+              <div class="video-frame landscape">
+                <iframe src="https://www.youtube.com/embed/-cENpe0i2Bo?rel=0" loading="lazy"
+                        title="Marcha de las Malvinas – Ensamble de Música de Laguna Paiva, 2 de abril de 2022"
                         allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
               </div>
               <figcaption>
-                <strong>Himno Nacional Argentino</strong>
-                <span>A capella, saxofón alto</span>
+                <strong>Marcha de las Malvinas</strong>
+                <span>Acto del Día del Veterano y de los Caídos en Malvinas</span>
+                <span>Monumento Paivenses Veteranos de la Guerra de Malvinas, Laguna Paiva</span>
+                <span>Ensamble de Música de Laguna Paiva, dirección de Ernesto Ocampo</span>
+                <span>2 de abril de 2022</span>
+              </figcaption>
+            </figure>
+
+            <figure class="video video-wide">
+              <div class="video-frame landscape">
+                <iframe src="https://www.youtube.com/embed/UFZIYkmj9kw?rel=0" loading="lazy"
+                        title="Balada para un saxo – Acto de Colación 2021, E.E.T.P. N.º 458, Laguna Paiva"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <figcaption>
+                <strong>Balada para un saxo</strong>
+                <span>Obra de Polanuer, de la colección «El libro sordo»</span>
+                <span>Acto de Colación, promoción 2021, E.E.T.P. N.º 458 «Hernandarias de Saavedra»</span>
+                <span>Laguna Paiva, Santa Fe</span>
               </figcaption>
             </figure>
           </div>
+        </div>
 
-          <div class="gallery">
+        <div class="gallery">
             <figure class="shot">
               <button class="thumb" data-caption="Interpretando el Himno Nacional Argentino con el público de pie, en el 52.º Acto de Colación de Grado.">
               <img src="img/himno-01.jpg" width="1280" height="853" loading="lazy"
@@ -560,8 +614,16 @@
               <figcaption>De frente al público, que escuchó el Himno de pie.</figcaption>
             </figure>
           </div>
-          <p class="credit">Fotos: UTN Santa Fe.</p>
-        </article>
+        <p class="credit">Fotos del 52.º Acto de Colación de Grado: UTN Santa Fe.</p>
+      </div>
+    </section>
+
+    <section class="section" id="presentaciones">
+      <div class="wrap">
+        <h2 class="section-title">Presentaciones</h2>
+        <p class="section-intro">De la más reciente a la más antigua.</p>
+        <a class="textlink" href="https://www.youtube.com/@Jano.Gutierrez.Saxof%C3%B3n" target="_blank" rel="noopener">Ver todos los videos en YouTube</a>
+
 
         <!-- ---- UTN Se Muestra 2026 ---- -->
         <article class="event">
