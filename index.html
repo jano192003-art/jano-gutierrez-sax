@@ -452,6 +452,31 @@
     .cycle .about { margin-top: 10px; max-width: 34rem; align-self: auto; }
     .videos-merged { grid-template-columns: repeat(3, minmax(0, 270px)); justify-content: start; }
 
+
+    /* ---------- Carruseles dentro de Presentaciones ---------- */
+    .slider + .slider { margin-top: 44px; }
+    .slider-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .slider-title { font-size: 1.2rem; }
+    .slider-head .arrow { width: 42px; height: 42px; font-size: 1.2rem; }
+
+    .slide-track {
+      position: relative;
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) var(--line);
+    }
+
+    .videos-track .video { flex: 0 0 min(270px, 72vw); scroll-snap-align: start; }
+
+    .photos-track .shot { flex: 0 0 auto; width: min-content; margin-bottom: 0; scroll-snap-align: start; }
+    .photos-track .thumb { width: auto; }
+    .photos-track .thumb img { height: 380px; width: auto; max-width: none; }
+
     /* ---------- Ensambles y orquesta: carrusel de Shorts ---------- */
     .participations {
       background: var(--paper);
@@ -709,7 +734,7 @@
 
     @media (max-width: 860px) {
       .hero-grid, .event-head, .cycles, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
-      .videos-merged { grid-template-columns: repeat(auto-fit, minmax(210px, 270px)); }
+      .photos-track .thumb img { height: 280px; }
       .hero { padding-bottom: 64px; }
       .portrait { max-width: 300px; justify-self: start; }
       .hero .role { letter-spacing: 0.35em; }
@@ -738,7 +763,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html, .cert-track, .part-track { scroll-behavior: auto; }
+      html, .cert-track, .part-track, .slide-track { scroll-behavior: auto; }
       .hero-stagger, .reveal, .timeline li, .portrait img, .viewer, dialog.viewer::backdrop,
       .thumb img, .btn, .menu a, .video-frame, .textlink, .link-row, .arrow, .copy-btn,
       .short-trigger, .short-trigger img, .play-badge {
@@ -900,7 +925,15 @@
             </div>
           </div>
 
-          <div class="videos videos-merged">
+          <div class="slider" data-slider>
+            <div class="slider-head reveal">
+              <h3 class="slider-title">Videos</h3>
+              <div class="arrows">
+              <button type="button" class="arrow" data-prev aria-label="Videos anteriores">&#8592;</button>
+              <button type="button" class="arrow" data-next aria-label="Videos siguientes">&#8594;</button>
+            </div>
+            </div>
+            <div class="slide-track videos-track" tabindex="0" role="region" aria-label="Videos de las presentaciones">
             <figure class="video reveal">
               <div class="video-frame">
                 <iframe src="https://www.youtube.com/embed/3T20NX3uy5Q?rel=0" loading="lazy"
@@ -966,9 +999,18 @@
                 <span>Música bajo las estrellas, 2024</span>
               </figcaption>
             </figure>
+            </div>
           </div>
 
-          <div class="gallery">
+          <div class="slider" data-slider>
+            <div class="slider-head reveal">
+              <h3 class="slider-title">Fotos</h3>
+              <div class="arrows">
+              <button type="button" class="arrow" data-prev aria-label="Fotos anteriores">&#8592;</button>
+              <button type="button" class="arrow" data-next aria-label="Fotos siguientes">&#8594;</button>
+            </div>
+            </div>
+            <div class="slide-track photos-track" tabindex="0" role="region" aria-label="Fotos de las presentaciones">
             <figure class="shot reveal">
               <button class="thumb" data-caption="Atardecer Melódico: tocando en el hall de la UTN FRSF, junto al cartel de Cultura.">
                 <img src="img/utn-se-muestra-01.jpg" width="1200" height="1600" loading="lazy"
@@ -997,6 +1039,7 @@
               </button>
               <figcaption>Afiche de la noche en Laguna Paiva, con el repertorio de Gershwin.</figcaption>
             </figure>
+            </div>
           </div>
         </article>
       </div>
@@ -1024,8 +1067,7 @@
                     data-video-id="l-B0IZmgZ4U"
                     data-title="Aires Argentinos – I. Gato Cuyano (Ensamble de saxos, FESAX 2022)"
                     aria-label="Reproducir Aires Argentinos – I. Gato Cuyano">
-              <img src="https://i.ytimg.com/vi/l-B0IZmgZ4U/oar2.jpg"
-                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/l-B0IZmgZ4U/hqdefault.jpg';"
+              <img src="https://i.ytimg.com/vi/l-B0IZmgZ4U/hqdefault.jpg" data-yt="l-B0IZmgZ4U"
                    loading="lazy" alt="Aires Argentinos – I. Gato Cuyano en FESAX 2022">
               <span class="play-badge" aria-hidden="true">&#9654;</span>
             </button>
@@ -1040,8 +1082,7 @@
                     data-video-id="DIgjqdnqAJs"
                     data-title="Swan Lake – Ensamble de saxos, Liceo Municipal"
                     aria-label="Reproducir Swan Lake">
-              <img src="https://i.ytimg.com/vi/DIgjqdnqAJs/oar2.jpg"
-                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/DIgjqdnqAJs/hqdefault.jpg';"
+              <img src="https://i.ytimg.com/vi/DIgjqdnqAJs/hqdefault.jpg" data-yt="DIgjqdnqAJs"
                    loading="lazy" alt="Swan Lake – Ensamble de saxos del Liceo Municipal">
               <span class="play-badge" aria-hidden="true">&#9654;</span>
             </button>
@@ -1059,8 +1100,7 @@
                     data-video-id="gNQZWGNHfQ8"
                     data-title="Marcha de las Malvinas – Ensamble de músicos, Laguna Paiva"
                     aria-label="Reproducir Marcha de las Malvinas">
-              <img src="https://i.ytimg.com/vi/gNQZWGNHfQ8/oar2.jpg"
-                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/gNQZWGNHfQ8/hqdefault.jpg';"
+              <img src="https://i.ytimg.com/vi/gNQZWGNHfQ8/hqdefault.jpg" data-yt="gNQZWGNHfQ8"
                    loading="lazy" alt="Marcha de las Malvinas – Ensamble de músicos de Laguna Paiva">
               <span class="play-badge" aria-hidden="true">&#9654;</span>
             </button>
@@ -1075,8 +1115,7 @@
                     data-video-id="yuSrbK-Gy4k"
                     data-title="Danzarín – Ensamble de saxos, Liceo Municipal"
                     aria-label="Reproducir Danzarín">
-              <img src="https://i.ytimg.com/vi/yuSrbK-Gy4k/oar2.jpg"
-                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/yuSrbK-Gy4k/hqdefault.jpg';"
+              <img src="https://i.ytimg.com/vi/yuSrbK-Gy4k/hqdefault.jpg" data-yt="yuSrbK-Gy4k"
                    loading="lazy" alt="Danzarín – Ensamble de saxos del Liceo Municipal">
               <span class="play-badge" aria-hidden="true">&#9654;</span>
             </button>
@@ -1091,8 +1130,7 @@
                     data-video-id="o-9GObuM6NQ"
                     data-title="When I’m Sixty-Four – Ensamble de saxos, Liceo Municipal"
                     aria-label="Reproducir When I’m Sixty-Four">
-              <img src="https://i.ytimg.com/vi/o-9GObuM6NQ/oar2.jpg"
-                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/o-9GObuM6NQ/hqdefault.jpg';"
+              <img src="https://i.ytimg.com/vi/o-9GObuM6NQ/hqdefault.jpg" data-yt="o-9GObuM6NQ"
                    loading="lazy" alt="When I'm Sixty-Four – Ensamble de saxos del Liceo Municipal">
               <span class="play-badge" aria-hidden="true">&#9654;</span>
             </button>
@@ -1107,8 +1145,7 @@
                     data-video-id="ZfbrQyMaOHs"
                     data-title="Gabriel’s Oboe – Orquesta Municipal"
                     aria-label="Reproducir Gabriel’s Oboe">
-              <img src="https://i.ytimg.com/vi/ZfbrQyMaOHs/oar2.jpg"
-                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZfbrQyMaOHs/hqdefault.jpg';"
+              <img src="https://i.ytimg.com/vi/ZfbrQyMaOHs/hqdefault.jpg" data-yt="ZfbrQyMaOHs"
                    loading="lazy" alt="Gabriel's Oboe – Orquesta Municipal">
               <span class="play-badge" aria-hidden="true">&#9654;</span>
             </button>
@@ -1363,6 +1400,46 @@
     partTrack.addEventListener('scroll', partUpdate, { passive: true });
     window.addEventListener('resize', partUpdate);
     partUpdate();
+
+
+    // Carruseles genéricos (Presentaciones)
+    document.querySelectorAll('[data-slider]').forEach(root => {
+      const track = root.querySelector('.slide-track');
+      const prev = root.querySelector('[data-prev]');
+      const next = root.querySelector('[data-next]');
+      const items = () => [...track.children];
+
+      function update() {
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      }
+      next.addEventListener('click', () => {
+        const target = items().find(el => el.offsetLeft > track.scrollLeft + 4);
+        if (target) track.scrollTo({ left: target.offsetLeft });
+      });
+      prev.addEventListener('click', () => {
+        const before = items().filter(el => el.offsetLeft < track.scrollLeft - 4);
+        const target = before[before.length - 1];
+        track.scrollTo({ left: target ? target.offsetLeft : 0 });
+      });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    });
+
+
+    // Miniaturas de YouTube: parte de la básica (siempre existe) y la mejora si hay una de más calidad
+    document.querySelectorAll('img[data-yt]').forEach(img => {
+      const id = img.dataset.yt;
+      const names = ['maxresdefault', 'sddefault'];
+      (function tryNext(i) {
+        if (i >= names.length) return;
+        const probe = new Image();
+        probe.onload = () => { if (probe.naturalWidth > 120) img.src = probe.src; else tryNext(i + 1); };
+        probe.onerror = () => tryNext(i + 1);
+        probe.src = `https://i.ytimg.com/vi/${id}/${names[i]}.jpg`;
+      })(0);
+    });
 
     // Modal reproductor de Shorts
     const videoModal = document.getElementById('videoModal');
