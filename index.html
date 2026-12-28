@@ -446,6 +446,156 @@
     .cert figcaption strong { display: block; color: var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.3; margin-bottom: 2px; }
     .cert figcaption span { display: block; }
 
+
+    /* ---------- Presentaciones: dos ciclos en un solo bloque ---------- */
+    .cycles { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 36px; }
+    .cycle .about { margin-top: 10px; max-width: 34rem; align-self: auto; }
+    .videos-merged { grid-template-columns: repeat(3, minmax(0, 270px)); justify-content: start; }
+
+    /* ---------- Ensambles y orquesta: carrusel de Shorts ---------- */
+    .participations {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+    }
+
+    .part-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) var(--line);
+    }
+
+    .part-card {
+      flex: 0 0 min(240px, 72vw);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .short-trigger {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #111111;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+    }
+
+    .short-trigger:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+    }
+
+    .short-trigger img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s var(--ease-out), opacity 0.3s var(--ease-out);
+    }
+
+    .short-trigger:hover img {
+      transform: scale(1.03);
+      opacity: 0.92;
+    }
+
+    .play-badge {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(17, 17, 17, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-size: 1.15rem;
+      padding-left: 3px;
+      transition: background 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+    }
+
+    .short-trigger:hover .play-badge {
+      background: var(--gold-deep);
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .part-card figcaption {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .part-card figcaption strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .part-card figcaption span {
+      display: block;
+      color: var(--text);
+    }
+
+    .full-video-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      border-bottom: 2px solid var(--gold);
+      line-height: 1.35;
+      transition: color 0.2s var(--ease-out);
+    }
+
+    .full-video-link:hover {
+      color: var(--ink);
+    }
+
+    /* ---------- Modal de video ---------- */
+    .video-modal-box {
+      display: grid;
+      gap: 12px;
+      justify-items: center;
+    }
+
+    .video-modal-frame {
+      width: min(360px, 88vw);
+      aspect-ratio: 9 / 16;
+      background: #000000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .video-modal-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .video-modal-title {
+      color: var(--white);
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: center;
+      max-width: 36ch;
+    }
+
     /* ---------- Contacto ---------- */
     .contact { background: var(--paper); border-top: 1px solid var(--line); }
 
@@ -558,7 +708,8 @@
     }
 
     @media (max-width: 860px) {
-      .hero-grid, .event-head, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero-grid, .event-head, .cycles, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .videos-merged { grid-template-columns: repeat(auto-fit, minmax(210px, 270px)); }
       .hero { padding-bottom: 64px; }
       .portrait { max-width: 300px; justify-self: start; }
       .hero .role { letter-spacing: 0.35em; }
@@ -587,9 +738,10 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html, .cert-track { scroll-behavior: auto; }
+      html, .cert-track, .part-track { scroll-behavior: auto; }
       .hero-stagger, .reveal, .timeline li, .portrait img, .viewer, dialog.viewer::backdrop,
-      .thumb img, .btn, .menu a, .video-frame, .textlink, .link-row, .arrow, .copy-btn {
+      .thumb img, .btn, .menu a, .video-frame, .textlink, .link-row, .arrow, .copy-btn,
+      .short-trigger, .short-trigger img, .play-badge {
         animation: none !important;
         transition: none !important;
         transform: none !important;
@@ -597,6 +749,7 @@
       }
     }
   </style>
+  <noscript><style>.reveal, .hero-stagger { opacity: 1 !important; transform: none !important; animation: none !important; }</style></noscript>
 </head>
 
 <body>
@@ -607,6 +760,7 @@
       <nav class="menu" id="menu" aria-label="Principal">
         <a href="#actos">Actos</a>
         <a href="#presentaciones">Presentaciones</a>
+        <a href="#ensambles">Ensambles</a>
         <a href="#trayectoria">Trayectoria</a>
         <a href="#formacion">Formación</a>
         <a href="#contacto">Contacto</a>
@@ -727,23 +881,26 @@
     <section class="section" id="presentaciones">
       <div class="wrap">
         <h2 class="section-title reveal">Presentaciones</h2>
-        <p class="section-intro reveal">De la más reciente a la más antigua.</p>
+        <p class="section-intro reveal">Dos ciclos en saxofón alto, de la más reciente a la más antigua.</p>
         <a class="textlink reveal" href="https://www.youtube.com/@Jano.Gutierrez.Saxof%C3%B3n" target="_blank" rel="noopener">Ver todos los videos en YouTube</a>
 
         <article class="event">
-          <div class="event-head reveal">
-            <div>
+          <div class="cycles reveal">
+            <div class="cycle">
               <h3>Atardecer Melódico</h3>
               <p class="when">Jueves 1 de octubre de 2026, 19:00</p>
               <p class="where">Paseo de las Artes, UTN Facultad Regional Santa Fe, en el marco de La UTN Se Muestra</p>
+              <p class="about">Ciclo en saxofón alto con grandes éxitos de Ricardo Montaner, Cristian Castro y Luis Miguel.</p>
             </div>
-            <p class="about">
-              Ciclo en saxofón alto con grandes éxitos de Ricardo Montaner, Cristian Castro
-              y Luis Miguel.
-            </p>
+            <div class="cycle">
+              <h3>Música bajo las estrellas</h3>
+              <p class="when">Domingo 15 de diciembre de 2024</p>
+              <p class="where">Vinoteca The King of Wines, Av. Candioti 2274, Laguna Paiva</p>
+              <p class="about">Repertorio de George Gershwin con los arreglos de Carl Strommen (<em>Gershwin by Special Arrangement</em>), tocado al aire libre.</p>
+            </div>
           </div>
 
-          <div class="videos">
+          <div class="videos videos-merged">
             <figure class="video reveal">
               <div class="video-frame">
                 <iframe src="https://www.youtube.com/embed/3T20NX3uy5Q?rel=0" loading="lazy"
@@ -754,9 +911,9 @@
               <figcaption>
                 <strong>No Podrás</strong>
                 <span>Tema de Cristian Castro</span>
+                <span>Atardecer Melódico, 2026</span>
               </figcaption>
             </figure>
-
             <figure class="video reveal">
               <div class="video-frame">
                 <iframe src="https://www.youtube.com/embed/rX0kDW1rK9s?rel=0" loading="lazy"
@@ -767,6 +924,46 @@
               <figcaption>
                 <strong>Calentando motores</strong>
                 <span>Antes de salir a tocar</span>
+                <span>Atardecer Melódico, 2026</span>
+              </figcaption>
+            </figure>
+            <figure class="video reveal">
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/OYu9JjjEMrg?rel=0" loading="lazy"
+                        title="Embraceable You (Gershwin) en saxofón alto – Jano Gutierrez"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <figcaption>
+                <strong>Embraceable You</strong>
+                <span>George e Ira Gershwin</span>
+                <span>Música bajo las estrellas, 2024</span>
+              </figcaption>
+            </figure>
+            <figure class="video reveal">
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/u09YI4G17E0?rel=0" loading="lazy"
+                        title="I’ve Got a Crush on You (Gershwin) en saxofón alto – Jano Gutierrez"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <figcaption>
+                <strong>I’ve Got a Crush on You</strong>
+                <span>George e Ira Gershwin</span>
+                <span>Música bajo las estrellas, 2024</span>
+              </figcaption>
+            </figure>
+            <figure class="video reveal">
+              <div class="video-frame">
+                <iframe src="https://www.youtube.com/embed/bew2eSStzNQ?rel=0" loading="lazy"
+                        title="How Long Has This Been Going On (Gershwin) en saxofón alto – Jano Gutierrez"
+                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+              </div>
+              <figcaption>
+                <strong>How Long Has This Been Going On</strong>
+                <span>George e Ira Gershwin</span>
+                <span>Música bajo las estrellas, 2024</span>
               </figcaption>
             </figure>
           </div>
@@ -793,64 +990,6 @@
               </button>
               <figcaption>Afiche del ciclo, con el repertorio de Ricardo Montaner, Cristian Castro y Luis Miguel.</figcaption>
             </figure>
-          </div>
-        </article>
-
-        <article class="event">
-          <div class="event-head reveal">
-            <div>
-              <h3>Música bajo las estrellas</h3>
-              <p class="when">Domingo 15 de diciembre de 2024</p>
-              <p class="where">Vinoteca The King of Wines, Av. Candioti 2274, Laguna Paiva</p>
-            </div>
-            <p class="about">
-              Repertorio de George Gershwin con los arreglos de Carl Strommen
-              (<em>Gershwin by Special Arrangement</em>), tocado al aire libre.
-            </p>
-          </div>
-
-          <div class="videos">
-            <figure class="video reveal">
-              <div class="video-frame">
-                <iframe src="https://www.youtube.com/embed/OYu9JjjEMrg?rel=0" loading="lazy"
-                        title="Embraceable You (Gershwin) en saxofón alto – Jano Gutierrez"
-                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              </div>
-              <figcaption>
-                <strong>Embraceable You</strong>
-                <span>George e Ira Gershwin</span>
-              </figcaption>
-            </figure>
-
-            <figure class="video reveal">
-              <div class="video-frame">
-                <iframe src="https://www.youtube.com/embed/u09YI4G17E0?rel=0" loading="lazy"
-                        title="I’ve Got a Crush on You (Gershwin) en saxofón alto – Jano Gutierrez"
-                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              </div>
-              <figcaption>
-                <strong>I’ve Got a Crush on You</strong>
-                <span>George e Ira Gershwin</span>
-              </figcaption>
-            </figure>
-
-            <figure class="video reveal">
-              <div class="video-frame">
-                <iframe src="https://www.youtube.com/embed/bew2eSStzNQ?rel=0" loading="lazy"
-                        title="How Long Has This Been Going On (Gershwin) en saxofón alto – Jano Gutierrez"
-                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              </div>
-              <figcaption>
-                <strong>How Long Has This Been Going On</strong>
-                <span>George e Ira Gershwin</span>
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="gallery">
             <figure class="shot reveal">
               <button class="thumb" data-caption="Afiche de la noche en Laguna Paiva, con el repertorio de Gershwin.">
                 <img src="img/laguna-paiva-flyer.jpg" width="1080" height="1080" loading="lazy"
@@ -863,13 +1002,133 @@
       </div>
     </section>
 
+    <!-- ================= ENSAMBLES Y ORQUESTA ================= -->
+    <section class="section participations" id="ensambles">
+      <div class="wrap">
+        <div class="formation-head reveal">
+          <div>
+            <h2 class="section-title">Ensambles y orquesta</h2>
+            <p class="section-intro">
+              Fragmentos de mi participación en ensambles de saxofones, ensambles de músicos y orquesta. Tocá una tarjeta para reproducir.
+            </p>
+          </div>
+          <div class="arrows">
+            <button type="button" class="arrow" id="partPrev" aria-label="Participaciones anteriores">&#8592;</button>
+            <button type="button" class="arrow" id="partNext" aria-label="Participaciones siguientes">&#8594;</button>
+          </div>
+        </div>
+
+        <div class="part-track" id="partTrack" tabindex="0" role="region" aria-label="Videos de otras participaciones">
+          <figure class="part-card reveal">
+            <button type="button" class="short-trigger"
+                    data-video-id="l-B0IZmgZ4U"
+                    data-title="Aires Argentinos – I. Gato Cuyano (Ensamble de saxos, FESAX 2022)"
+                    aria-label="Reproducir Aires Argentinos – I. Gato Cuyano">
+              <img src="https://i.ytimg.com/vi/l-B0IZmgZ4U/oar2.jpg"
+                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/l-B0IZmgZ4U/hqdefault.jpg';"
+                   loading="lazy" alt="Aires Argentinos – I. Gato Cuyano en FESAX 2022">
+              <span class="play-badge" aria-hidden="true">&#9654;</span>
+            </button>
+            <figcaption>
+              <strong>Aires Argentinos</strong>
+              <span>I. Gato Cuyano · Ensamble de saxos, FESAX 2022</span>
+            </figcaption>
+          </figure>
+
+          <figure class="part-card reveal">
+            <button type="button" class="short-trigger"
+                    data-video-id="DIgjqdnqAJs"
+                    data-title="Swan Lake – Ensamble de saxos, Liceo Municipal"
+                    aria-label="Reproducir Swan Lake">
+              <img src="https://i.ytimg.com/vi/DIgjqdnqAJs/oar2.jpg"
+                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/DIgjqdnqAJs/hqdefault.jpg';"
+                   loading="lazy" alt="Swan Lake – Ensamble de saxos del Liceo Municipal">
+              <span class="play-badge" aria-hidden="true">&#9654;</span>
+            </button>
+            <figcaption>
+              <strong>Swan Lake</strong>
+              <span>Ensamble de saxos · Liceo Municipal</span>
+              <a class="full-video-link" href="https://www.youtube.com/watch?v=iI4WA1-TkPY" target="_blank" rel="noopener">
+                Ver video completo &#8594;
+              </a>
+            </figcaption>
+          </figure>
+
+          <figure class="part-card reveal">
+            <button type="button" class="short-trigger"
+                    data-video-id="gNQZWGNHfQ8"
+                    data-title="Marcha de las Malvinas – Ensamble de músicos, Laguna Paiva"
+                    aria-label="Reproducir Marcha de las Malvinas">
+              <img src="https://i.ytimg.com/vi/gNQZWGNHfQ8/oar2.jpg"
+                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/gNQZWGNHfQ8/hqdefault.jpg';"
+                   loading="lazy" alt="Marcha de las Malvinas – Ensamble de músicos de Laguna Paiva">
+              <span class="play-badge" aria-hidden="true">&#9654;</span>
+            </button>
+            <figcaption>
+              <strong>Marcha de las Malvinas</strong>
+              <span>Ensamble de músicos · Laguna Paiva</span>
+            </figcaption>
+          </figure>
+
+          <figure class="part-card reveal">
+            <button type="button" class="short-trigger"
+                    data-video-id="yuSrbK-Gy4k"
+                    data-title="Danzarín – Ensamble de saxos, Liceo Municipal"
+                    aria-label="Reproducir Danzarín">
+              <img src="https://i.ytimg.com/vi/yuSrbK-Gy4k/oar2.jpg"
+                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/yuSrbK-Gy4k/hqdefault.jpg';"
+                   loading="lazy" alt="Danzarín – Ensamble de saxos del Liceo Municipal">
+              <span class="play-badge" aria-hidden="true">&#9654;</span>
+            </button>
+            <figcaption>
+              <strong>Danzarín</strong>
+              <span>Ensamble de saxos · Liceo Municipal</span>
+            </figcaption>
+          </figure>
+
+          <figure class="part-card reveal">
+            <button type="button" class="short-trigger"
+                    data-video-id="o-9GObuM6NQ"
+                    data-title="When I’m Sixty-Four – Ensamble de saxos, Liceo Municipal"
+                    aria-label="Reproducir When I’m Sixty-Four">
+              <img src="https://i.ytimg.com/vi/o-9GObuM6NQ/oar2.jpg"
+                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/o-9GObuM6NQ/hqdefault.jpg';"
+                   loading="lazy" alt="When I'm Sixty-Four – Ensamble de saxos del Liceo Municipal">
+              <span class="play-badge" aria-hidden="true">&#9654;</span>
+            </button>
+            <figcaption>
+              <strong>When I’m Sixty-Four</strong>
+              <span>Ensamble de saxos · Liceo Municipal</span>
+            </figcaption>
+          </figure>
+
+          <figure class="part-card reveal">
+            <button type="button" class="short-trigger"
+                    data-video-id="ZfbrQyMaOHs"
+                    data-title="Gabriel’s Oboe – Orquesta Municipal"
+                    aria-label="Reproducir Gabriel’s Oboe">
+              <img src="https://i.ytimg.com/vi/ZfbrQyMaOHs/oar2.jpg"
+                   onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/ZfbrQyMaOHs/hqdefault.jpg';"
+                   loading="lazy" alt="Gabriel's Oboe – Orquesta Municipal">
+              <span class="play-badge" aria-hidden="true">&#9654;</span>
+            </button>
+            <figcaption>
+              <strong>Gabriel’s Oboe</strong>
+              <span>Orquesta Municipal</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= TRAYECTORIA ================= -->
     <section class="section" id="trayectoria">
       <div class="wrap about-grid">
         <div class="bio reveal">
           <h2 class="section-title">Trayectoria</h2>
           <p>
-            Intérprete de saxofón alto, oriundo de Laguna Paiva y estudiante de Ingeniería Industrial en la UTN Facultad Regional Santa Fe.
+            Soy saxofonista alto, nacido en Laguna Paiva, y estudiante de Ingeniería Industrial
+            en la UTN Facultad Regional Santa Fe.
           </p>
           <p>
             Me formé entre 2014 y 2023 en el Liceo Municipal Antonio Fuentes del Arco, de Santa Fe.
@@ -923,6 +1182,7 @@
       </div>
     </section>
 
+
     <!-- ================= CONTACTO ================= -->
     <section class="section contact" id="contacto">
       <div class="wrap contact-grid">
@@ -967,6 +1227,20 @@
       <figcaption id="viewerCap"></figcaption>
       <button type="button" id="viewerClose">Cerrar</button>
     </figure>
+  </dialog>
+
+  <dialog class="viewer" id="videoModal" aria-label="Reproductor de video">
+    <div class="video-modal-box">
+      <div class="video-modal-frame">
+        <iframe id="videoModalFrame"
+                title="Reproductor de YouTube"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+      </div>
+      <p class="video-modal-title" id="videoModalTitle"></p>
+      <button type="button" id="videoModalClose">Cerrar</button>
+    </div>
   </dialog>
 
   <script>
@@ -1070,6 +1344,48 @@
     certTrack.addEventListener('scroll', certUpdate, { passive: true });
     window.addEventListener('resize', certUpdate);
     certUpdate();
+
+    // Carrusel de otras participaciones
+    const partTrack = document.getElementById('partTrack');
+    const partPrev = document.getElementById('partPrev');
+    const partNext = document.getElementById('partNext');
+
+    function partStep() {
+      const card = partTrack.querySelector('.part-card');
+      return card ? card.offsetWidth + 20 : 260;
+    }
+    function partUpdate() {
+      partPrev.disabled = partTrack.scrollLeft <= 2;
+      partNext.disabled = partTrack.scrollLeft + partTrack.clientWidth >= partTrack.scrollWidth - 2;
+    }
+    partPrev.addEventListener('click', () => partTrack.scrollBy({ left: -partStep() }));
+    partNext.addEventListener('click', () => partTrack.scrollBy({ left: partStep() }));
+    partTrack.addEventListener('scroll', partUpdate, { passive: true });
+    window.addEventListener('resize', partUpdate);
+    partUpdate();
+
+    // Modal reproductor de Shorts
+    const videoModal = document.getElementById('videoModal');
+    const videoModalFrame = document.getElementById('videoModalFrame');
+    const videoModalTitle = document.getElementById('videoModalTitle');
+
+    function closeVideoModal() {
+      videoModal.close();
+      videoModalFrame.src = '';
+    }
+
+    document.querySelectorAll('.short-trigger').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.videoId;
+        videoModalTitle.textContent = btn.dataset.title || '';
+        videoModalFrame.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+        videoModal.showModal();
+      });
+    });
+
+    document.getElementById('videoModalClose').addEventListener('click', closeVideoModal);
+    videoModal.addEventListener('click', e => { if (e.target === videoModal) closeVideoModal(); });
+    videoModal.addEventListener('cancel', () => { videoModalFrame.src = ''; });
 
     // Copiar correo con feedback
     const copyBtn = document.getElementById('copyEmailBtn');
