@@ -541,6 +541,11 @@
       opacity: 0.92;
     }
 
+
+    .short-trigger.landscape { aspect-ratio: 16 / 9; }
+    .video-modal-frame.landscape { width: min(860px, 92vw); aspect-ratio: 16 / 9; }
+    .video-modal-frame.landscape + .video-modal-title { max-width: 70ch; }
+
     .play-badge {
       position: absolute;
       inset: 50% auto auto 50%;
@@ -845,12 +850,14 @@
           </div>
           <div class="slide-track actos-track" tabindex="0" role="region" aria-label="Videos de actos institucionales y conmemorativos">
             <figure class="video video-vertical reveal">
-            <div class="video-frame">
-              <iframe src="https://www.youtube.com/embed/eg0vRUoDg3U?rel=0" loading="lazy"
-                      title="Himno Nacional Argentino a capella en saxofón alto – Jano Gutierrez"
-                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            </div>
+            <button type="button" class="short-trigger"
+                      data-video-id="eg0vRUoDg3U"
+                      data-title="Himno Nacional Argentino a capella en saxofón alto – Jano Gutierrez"
+                      aria-label="Reproducir Himno Nacional Argentino">
+                <img src="https://i.ytimg.com/vi/eg0vRUoDg3U/hqdefault.jpg" data-yt="eg0vRUoDg3U"
+                     loading="lazy" alt="Himno Nacional Argentino a capella en saxofón alto – Jano Gutierrez">
+                <span class="play-badge" aria-hidden="true">&#9654;</span>
+              </button>
             <figcaption>
               <strong>Himno Nacional Argentino, a capella</strong>
               <span>52.º Acto de Colación de Grado</span>
@@ -859,12 +866,15 @@
             </figcaption>
           </figure>
             <figure class="video video-wide reveal">
-              <div class="video-frame landscape">
-                <iframe src="https://www.youtube.com/embed/-cENpe0i2Bo?rel=0" loading="lazy"
-                        title="Marcha de las Malvinas – Ensamble de Música de Laguna Paiva, 2 de abril de 2022"
-                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              </div>
+              <button type="button" class="short-trigger landscape"
+                      data-video-id="-cENpe0i2Bo"
+                      data-title="Marcha de las Malvinas – Ensamble de Música de Laguna Paiva, 2 de abril de 2022"
+                      data-orientation="landscape"
+                      aria-label="Reproducir Marcha de las Malvinas">
+                <img src="https://i.ytimg.com/vi/-cENpe0i2Bo/hqdefault.jpg" data-yt="-cENpe0i2Bo"
+                     loading="lazy" alt="Marcha de las Malvinas – Ensamble de Música de Laguna Paiva, 2 de abril de 2022">
+                <span class="play-badge" aria-hidden="true">&#9654;</span>
+              </button>
               <figcaption>
                 <strong>Marcha de las Malvinas</strong>
                 <span>Acto del Día del Veterano y de los Caídos en Malvinas</span>
@@ -874,12 +884,15 @@
               </figcaption>
             </figure>
             <figure class="video video-wide reveal">
-              <div class="video-frame landscape">
-                <iframe src="https://www.youtube.com/embed/UFZIYkmj9kw?rel=0" loading="lazy"
-                        title="Balada para un saxo – Acto de Colación 2021, E.E.T.P. N.º 458, Laguna Paiva"
-                        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-              </div>
+              <button type="button" class="short-trigger landscape"
+                      data-video-id="UFZIYkmj9kw"
+                      data-title="Balada para un saxo – Acto de Colación 2021, E.E.T.P. N.º 458, Laguna Paiva"
+                      data-orientation="landscape"
+                      aria-label="Reproducir Balada para un saxo">
+                <img src="https://i.ytimg.com/vi/UFZIYkmj9kw/hqdefault.jpg" data-yt="UFZIYkmj9kw"
+                     loading="lazy" alt="Balada para un saxo – Acto de Colación 2021, E.E.T.P. N.º 458, Laguna Paiva">
+                <span class="play-badge" aria-hidden="true">&#9654;</span>
+              </button>
               <figcaption>
                 <strong>Balada para un saxo</strong>
                 <span>Obra de Polanuer, de la colección «El libro sordo»</span>
@@ -1479,6 +1492,7 @@
     const videoModal = document.getElementById('videoModal');
     const videoModalFrame = document.getElementById('videoModalFrame');
     const videoModalTitle = document.getElementById('videoModalTitle');
+    const videoModalFrameBox = videoModal.querySelector('.video-modal-frame');
 
     function closeVideoModal() {
       videoModal.close();
@@ -1488,6 +1502,7 @@
     document.querySelectorAll('.short-trigger').forEach(btn => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.videoId;
+        videoModalFrameBox.classList.toggle('landscape', btn.dataset.orientation === 'landscape');
         videoModalTitle.textContent = btn.dataset.title || '';
         videoModalFrame.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
         videoModal.showModal();
