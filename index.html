@@ -976,7 +976,7 @@
                       data-video-id="3T20NX3uy5Q"
                       data-title="No Podrás en saxofón alto – Jano Gutierrez"
                       aria-label="Reproducir No Podrás">
-                <img src="https://i.ytimg.com/vi/3T20NX3uy5Q/hqdefault.jpg" data-yt="3T20NX3uy5Q"
+                <img src="img/miniaturas/no-podras.jpg" data-yt="3T20NX3uy5Q" data-poster
                      loading="lazy" alt="No Podrás en saxofón alto – Jano Gutierrez">
                 <span class="play-badge" aria-hidden="true">&#9654;</span>
               </button>
@@ -1478,6 +1478,13 @@
     // Miniaturas de YouTube: parte de la básica (siempre existe) y la mejora si hay una de más calidad
     document.querySelectorAll('img[data-yt]').forEach(img => {
       const id = img.dataset.yt;
+      // Portada propia (guardada en el repo): se respeta; si el archivo no está, usa la de YouTube
+      if (img.hasAttribute('data-poster')) {
+        const fallback = () => { img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`; };
+        if (img.complete && img.naturalWidth === 0) fallback();
+        else img.addEventListener('error', fallback, { once: true });
+        return;
+      }
       const names = ['maxresdefault', 'sddefault'];
       (function tryNext(i) {
         if (i >= names.length) return;
